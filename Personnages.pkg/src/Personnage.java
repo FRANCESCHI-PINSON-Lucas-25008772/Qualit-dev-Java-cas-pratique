@@ -1,4 +1,3 @@
-package Personnages;
 import java.util.Objects;
 
 public abstract class Personnage {
@@ -7,6 +6,7 @@ public abstract class Personnage {
 
     private final String nom;
     private final Sexe sexe;
+    private final Race race;
     private final int age;
     private int niveauFaim;
     private boolean auRepos;
@@ -15,6 +15,7 @@ public abstract class Personnage {
     protected Personnage(
             String nom,
             Sexe sexe,
+            Race race,
             int age,
             int niveauFaim,
             double magieDeNoel) {
@@ -29,12 +30,15 @@ public abstract class Personnage {
 
         this.nom = nom;
         this.sexe = Objects.requireNonNull(sexe, "Le sexe est obligatoire.");
+        this.race = Objects.requireNonNull(race, "La race est obligatoire.");
         this.age = age;
         this.niveauFaim = niveauFaim;
         this.magieDeNoel = magieDeNoel;
     }
 
-    public abstract void emettreSon();
+    public String emettreSon(){
+        return "ouch";
+    };
 
     public abstract void seDeplacer();
 
