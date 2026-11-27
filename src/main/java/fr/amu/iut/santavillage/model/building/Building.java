@@ -1,4 +1,6 @@
-package Buildings;
+package fr.amu.iut.santavillage.model.building;
+
+import fr.amu.iut.santavillage.model.common.Degré;
 import java.util.Objects;
 
 public abstract class Batiment{

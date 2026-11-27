@@ -1,4 +1,8 @@
-package Characters;
+package fr.amu.iut.santavillage.model.character;
+
+import fr.amu.iut.santavillage.model.common.Sexe;
+import fr.amu.iut.santavillage.model.food.Nourriture;
+
 public final class PersonnageTest {
     private PersonnageTest() {
     }
