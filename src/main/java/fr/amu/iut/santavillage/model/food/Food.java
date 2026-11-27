@@ -1,4 +1,4 @@
-package Environment;
+package fr.amu.iut.santavillage.model.food;
 public enum Nourriture {
     BISCUIT(10),
     CHOCOLAT_CHAUD(15),
