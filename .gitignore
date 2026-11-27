@@ -2,3 +2,5 @@
 *.claude
 CLAUDE
 *.idea
+target/
+.DS_Store
