@@ -1,9 +1,8 @@
 package fr.amu.iut.santavillage.model.common;
 
 
-public enum Degré {
+public enum clean {
     MAUVAIS,
     CORRECT,
     BON
-
 }
