@@ -1,10 +1,10 @@
 package fr.amu.iut.santavillage.model.character;
 
-import fr.amu.iut.santavillage.model.common.Sexe;
-import fr.amu.iut.santavillage.model.food.Nourriture;
+import fr.amu.iut.santavillage.model.common.Sex;
+import fr.amu.iut.santavillage.model.food.Food;
 
-public final class PersonnageTest {
-    private PersonnageTest() {
+public final class CharacterTest {
+    private CharacterTest() {
     }
 
     public static void main(String[] args) {
@@ -16,20 +16,20 @@ public final class PersonnageTest {
     }
 
     private static void verifiesFoodReducesHunger() {
-        Personnage personnage = new PersonnageSimple(50, 50);
-        personnage.seRestaurer(Nourriture.CHOCOLAT_CHAUD);
+        Character personnage = new PersonnageSimple(50, 50);
+        personnage.seRestaurer(Food.CHOCOLAT_CHAUD);
         assert personnage.getNiveauFaim() == 35;
-        personnage.seRestaurer(Nourriture.GRUauTest.aliment());
+        personnage.seRestaurer(GRUauTest.aliment());
         assert personnage.getNiveauFaim() == 15;
     }
 
     private static void verifiesRestPreventsEating() {
-        Personnage personnage = new PersonnageSimple(30, 50);
+        Character personnage = new PersonnageSimple(30, 50);
         personnage.seReposer();
         assert personnage.estAuRepos();
 
         try {
-            personnage.seRestaurer(Nourriture.BISCUIT);
+            personnage.seRestaurer(Food.BISCUIT);
             throw new AssertionError("Un personnage au repos ne devrait pas manger.");
         } catch (IllegalStateException expected) {
             assert personnage.getNiveauFaim() == 30;
@@ -37,7 +37,7 @@ public final class PersonnageTest {
     }
 
     private static void verifiesMagicIsBounded() {
-        Personnage personnage = new PersonnageSimple(0, 98);
+        Character personnage = new PersonnageSimple(0, 98);
         personnage.augmenterMagie(10);
         assert personnage.getMagieDeNoel() == 100;
         personnage.diminuerMagie(150);
@@ -45,15 +45,15 @@ public final class PersonnageTest {
     }
 
     private static void verifiesRestCanBeEnded() {
-        Personnage personnage = new PersonnageSimple(0, 0);
+        Character personnage = new PersonnageSimple(0, 0);
         personnage.seReposer();
         personnage.reprendreActivite();
         assert !personnage.estAuRepos();
     }
 
-    private static final class PersonnageSimple extends Personnage {
+    private static final class PersonnageSimple extends Character {
         private PersonnageSimple(int faim, double magie) {
-            super("Test", Sexe.INCONNU, 1, faim, magie);
+            super("Test", Sex.INCONNU, 1, faim, magie);
         }
 
         @Override
@@ -66,8 +66,8 @@ public final class PersonnageTest {
     }
 
     private static final class GRUauTest {
-        private static Nourriture aliment() {
-            return Nourriture.GRUauD_AVOINE;
+        private static Food aliment() {
+            return Food.GRUAU_D_AVOINE;
         }
     }
 }
