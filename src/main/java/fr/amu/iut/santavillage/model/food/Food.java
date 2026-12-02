@@ -1,19 +1,19 @@
 package fr.amu.iut.santavillage.model.food;
 public enum Food {
-    BISCUIT(10),
-    CHOCOLAT_CHAUD(15),
-    GUIMAUVE(5),
-    GRUAU_D_AVOINE(20),
-    SUCRE_D_ORGE(8),
-    BONBON(6);
+    COOKIE(10),
+    HOT_CHOCOLATE(15),
+    MARSHMALLOW(5),
+    OATMEAL(20),
+    BARLEY_SUGAR(8),
+    CANDY(6);
 
-    private final int apportNutritif;
+    private final int nutritionalIntake;
 
-    Food(int apportNutritif) {
-        this.apportNutritif = apportNutritif;
+    Food(int nutritionalIntake) {
+        this.nutritionalIntake = nutritionalIntake;
     }
 
-    public int getApportNutritif() {
-        return apportNutritif;
+    public int getNutritionalIntake() {
+        return nutritionalIntake;
     }
 }
