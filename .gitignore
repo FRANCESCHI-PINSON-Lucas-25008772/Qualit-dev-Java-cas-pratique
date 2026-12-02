@@ -1,2 +1,11 @@
+# Maven build output
+target/
+*.class
+
+# IntelliJ IDEA (Eclipse files .project/.classpath/.settings must stay versioned)
+.idea/
 *.iml
-*.idea
+
+# macOS
+.DS_Store
+
