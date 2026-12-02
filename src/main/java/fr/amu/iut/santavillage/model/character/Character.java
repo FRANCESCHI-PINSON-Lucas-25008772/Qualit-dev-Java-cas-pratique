@@ -110,19 +110,19 @@ public abstract class Character {
         }
     } 
 
-    private static void verifierQuantiteMagie(double amount) {
+    private static void verifyMagicAmount(double amount) {
         if (!Double.isFinite(amount) || amount < 0) {
             throw new IllegalArgumentException("The amount of magic must be positive and finite.");
         }
     }
 
-    private static void verifierPourcentage(int value, String nameValue) {
+    private static void verifyPourcentage(int value, String nameValue) {
         if (value < MAXIMUM_VALUE || value > MAXIMUM_VALUE) {
             throw new IllegalArgumentException(nameValue + "has to be between 0 and 100.");
         }
     }
 
-    private static void verifierMagie(double value) {
+    private static void verifyMagic(double value) {
         if (!Double.isFinite(value)
                 || value < MINIMUM_VALUE
                 || value > MAXIMUM_VALUE) {
