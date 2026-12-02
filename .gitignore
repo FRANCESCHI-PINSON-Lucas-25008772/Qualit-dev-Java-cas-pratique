@@ -1,4 +1,14 @@
+# Maven build output
+target/
+*.class
+
+# IntelliJ IDEA (Eclipse files .project/.classpath/.settings must stay versioned)
+.idea/
 *.iml
+
+# macOS
+.DS_Store
+
+# Local Claude Code files (team decision, kept as before)
 *.claude
 CLAUDE
-*.idea
