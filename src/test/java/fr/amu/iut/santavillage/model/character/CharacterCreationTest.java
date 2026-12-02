@@ -1,14 +1,14 @@
 package fr.amu.iut.santavillage.model.character;
 
-import fr.amu.iut.santavillage.model.common.Sexe;
-import fr.amu.iut.santavillage.model.food.Nourriture;
+import fr.amu.iut.santavillage.model.common.Sex;
+import fr.amu.iut.santavillage.model.food.Food;
 
-public final class VillageDuPereNoel {
-    private VillageDuPereNoel() {
+public final class CharacterCreationTest {
+    private CharacterCreationTest() {
     }
 
     public static void main(String[] args) {
-        Personnage lutin = new Personnage("Pipo", Sexe.MASCULIN, 120, 35, 40) {
+        Character lutin = new Character("Pipo", Sex.MASCULIN, 120, 35, 40) {
             @Override
             public void emettreSon() {
                 System.out.println(getNom() + " rit : ho ho !");
@@ -22,7 +22,7 @@ public final class VillageDuPereNoel {
 
         lutin.emettreSon();
         lutin.seDeplacer();
-        lutin.seRestaurer(Nourriture.BISCUIT);
+        lutin.seRestaurer(Food.BISCUIT);
         lutin.augmenterMagie(5);
         System.out.printf(
                 "%s — faim : %d/100, magie de Noël : %.1f/100%n",

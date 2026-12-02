@@ -1,5 +1,6 @@
 package fr.amu.iut.santavillage.model.building;
 
+import fr.amu.iut.santavillage.model.character.Character;
 import fr.amu.iut.santavillage.model.common.Clean;
 
 import java.util.ArrayList;
@@ -9,7 +10,7 @@ public abstract class Building{
     private String name;
     private final Integer surface;
     private final Integer capacity;
-    private final Clean clean;
+    private Clean clean;
     private Integer totalC; // how many characters presents in the building
     private ArrayList<Character> cPresents; // which characters in the building
 
