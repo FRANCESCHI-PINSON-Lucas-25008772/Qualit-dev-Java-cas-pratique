@@ -1,7 +1,7 @@
 package fr.amu.iut.santavillage.model.common;
 
 
-public enum clean {
+public enum Clean {
     MAUVAIS,
     CORRECT,
     BON
