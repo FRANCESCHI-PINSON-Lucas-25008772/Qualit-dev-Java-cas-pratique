@@ -1,5 +1,5 @@
 package Environment;
-public enum Nourriture {
+public enum Food {
     BISCUIT(10),
     CHOCOLAT_CHAUD(15),
     GUIMAUVE(5),
@@ -9,7 +9,7 @@ public enum Nourriture {
 
     private final int apportNutritif;
 
-    Nourriture(int apportNutritif) {
+    Food(int apportNutritif) {
         this.apportNutritif = apportNutritif;
     }
 
