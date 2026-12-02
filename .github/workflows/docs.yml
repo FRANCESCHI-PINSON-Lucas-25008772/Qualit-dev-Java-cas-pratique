@@ -1,0 +1,58 @@
+name: Docs
+
+# Publishes the Javadoc and the JaCoCo report on GitHub Pages after each merge on main.
+# Requires (once, by a repository admin): Settings > Pages > Source: "GitHub Actions".
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      # No "verify" here: the docs are published even if the coverage threshold is not reached yet
+      - name: Run tests, coverage report and Javadoc
+        run: mvn -B test jacoco:report javadoc:javadoc
+
+      - name: Assemble the site
+        run: |
+          mkdir -p _site
+          cp -r target/site/apidocs _site/javadoc
+          cp -r target/site/jacoco _site/coverage
+          cp .github/pages/index.html _site/index.html
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

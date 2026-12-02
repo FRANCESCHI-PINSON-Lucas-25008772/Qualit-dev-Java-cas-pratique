@@ -6,6 +6,14 @@ on:
   pull_request:
     branches: [main]
 
+# A new push on the same branch cancels the run that is still in progress
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -20,11 +28,13 @@ jobs:
           java-version: "21"
           cache: maven
 
-      - name: Build, test and check coverage
-        run: mvn -B verify
+      # One Maven call: compile, style report, tests, coverage check, then Javadoc
+      - name: Build, test, check coverage and generate Javadoc
+        run: mvn -B verify javadoc:javadoc
 
-      - name: Generate Javadoc
-        run: mvn -B javadoc:javadoc
+      - name: Coverage and style summary
+        if: always()
+        run: bash .github/scripts/build-summary.sh >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload JaCoCo report
         if: always()
