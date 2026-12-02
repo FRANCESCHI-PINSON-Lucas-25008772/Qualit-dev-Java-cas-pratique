@@ -1,20 +1,22 @@
 package Characters;
 import java.util.Objects;
 
-public abstract class Personnage {
+public abstract class Character {
     private static final int VALEUR_MINIMALE = 0;
     private static final int VALEUR_MAXIMALE = 100;
 
     private final String nom;
-    private final Sexe sexe;
+    private final Sex sexe;
+    private final Race race;
     private final int age;
     private int niveauFaim;
     private boolean auRepos;
     private double magieDeNoel;
 
-    protected Personnage(
+    protected Character(
             String nom,
-            Sexe sexe,
+            Sex sexe,
+            Race race,
             int age,
             int niveauFaim,
             double magieDeNoel) {
@@ -29,16 +31,19 @@ public abstract class Personnage {
 
         this.nom = nom;
         this.sexe = Objects.requireNonNull(sexe, "Le sexe est obligatoire.");
+        this.race = Objects.requireNonNull(race, "La race est obligatoire.");
         this.age = age;
         this.niveauFaim = niveauFaim;
         this.magieDeNoel = magieDeNoel;
     }
 
-    public abstract void emettreSon();
+    public String emettreSon(){
+        return "ouch";
+    };
 
     public abstract void seDeplacer();
 
-    public void seRestaurer(Nourriture nourriture) {
+    public void seRestaurer(Food nourriture) {
         Objects.requireNonNull(nourriture, "La nourriture est obligatoire.");
         if (auRepos) {
             throw new IllegalStateException("Un personnage au repos ne peut pas se restaurer.");
@@ -72,6 +77,10 @@ public abstract class Personnage {
 
     public Sexe getSexe() {
         return sexe;
+    }
+
+    public Race getRace() {
+        return race;
     }
 
     public int getAge() {
