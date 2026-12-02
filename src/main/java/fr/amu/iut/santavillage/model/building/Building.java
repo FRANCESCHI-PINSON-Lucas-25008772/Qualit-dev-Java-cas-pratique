@@ -1,9 +1,7 @@
 package fr.amu.iut.santavillage.model.building;
 
-import fr.amu.iut.santavillage.model.common.Degre;
-import java.util.Objects;
+import fr.amu.iut.santavillage.model.common.Clean;
 
-import java.util.Objects;
 import java.util.ArrayList;
 
 public abstract class Building{
@@ -13,16 +11,16 @@ public abstract class Building{
     private final Integer capacity;
     private final Clean clean;
     private Integer totalC; // how many characters presents in the building
-    private List<Character> cPresents; // which characters in the building
+    private ArrayList<Character> cPresents; // which characters in the building
 
-    public Building(){
-        id = 0;
-        name = "";
-        surface = 1;
-        capacity = 1;
-        clean = 'CORRECT';
-        totalC = 0;
-        cPresents = new ArrayList<>();
+    public Building(Integer id, String name, Integer surface, Integer capacity, Clean clean, Integer totalC, ArrayList<Character> cPresents){
+        this.id = id;
+        this.name = name;
+        this.surface = surface;
+        this.capacity = capacity;
+        this.clean = clean;
+        this.totalC = totalC;
+        this.cPresents = cPresents;
     }
     
     //getters
@@ -32,16 +30,14 @@ public abstract class Building{
     public Integer getCapacity(){return capacity;}
     public Clean getClean(){return clean;}
     public Integer getTotalC(){return totalC;}
-    public List<Character> getCPresents(){return cPresents;}
+    public ArrayList<Character> getCPresents(){return cPresents;}
 
     //setters
-    public Integer setId(){this.id = id;}
-    public String setName(){this.name = name;}
-    public Integer setSurface(){this.surface = surface;}
-    public Integer setCapacity(){this.capacity = capacity;}
-    public Clean setClean(){this.clean = clean;}
-    public Integer setTotalC(){this.totalC = totalC;}
-    public List<Character> setCPresents(){this.cPresents = cPresents;}
+    public void setId(Integer id){this.id = id;}
+    public void setName(String name){this.name = name;}
+    public void setClean(Clean clean){this.clean = clean;}
+    public void setTotalC(Integer totalC){this.totalC = totalC;}
+    public void setCPresents(ArrayList<Character> cPresents){this.cPresents = cPresents;}
 
     //Show the building's specs.
     public void showBuilding(){
@@ -58,7 +54,7 @@ public abstract class Building{
         }
         System.out.println("Characters currently in the building " + name + " :");
         for (Characters character in Building){
-            System.out.println(" - " + Character);
+            System.out.println(" - " + character);
         }
 
     }
