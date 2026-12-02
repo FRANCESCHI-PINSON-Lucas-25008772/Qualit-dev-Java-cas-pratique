@@ -4,7 +4,7 @@ import fr.amu.iut.santavillage.model.common.Sexe;
 import fr.amu.iut.santavillage.model.food.Nourriture;
 import java.util.Objects;
 
-public abstract class Personnage {
+public abstract class Character {
     private static final int VALEUR_MINIMALE = 0;
     private static final int VALEUR_MAXIMALE = 100;
 
