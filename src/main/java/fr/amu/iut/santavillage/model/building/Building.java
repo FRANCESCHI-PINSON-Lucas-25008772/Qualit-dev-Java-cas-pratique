@@ -53,7 +53,7 @@ public abstract class Building{
             return;	
         }
         System.out.println("Characters currently in the building " + name + " :");
-        for (Characters character in Building){
+        for (Character character : cPresents){
             System.out.println(" - " + character);
         }
 
