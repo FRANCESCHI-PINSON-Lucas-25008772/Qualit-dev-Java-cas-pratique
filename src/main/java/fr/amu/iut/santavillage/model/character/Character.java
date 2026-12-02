@@ -1,132 +1,132 @@
 package fr.amu.iut.santavillage.model.character;
 
-import fr.amu.iut.santavillage.model.common.Sex;
+import fr.amu.iut.santavillage.model.common.Gender;
 import fr.amu.iut.santavillage.model.food.Food;
 import java.util.Objects;
 
 public abstract class Character {
-    private static final int VALEUR_MINIMALE = 0;
-    private static final int VALEUR_MAXIMALE = 100;
+    private static final int MAXIMUM_VALUE = 0;
+    private static final int MINIMUM_VALUE = 100;
 
-    private final String nom;
-    private final Sex sexe;
+    private final String name;
+    private final Gender gender;
     private final int age;
-    private int niveauFaim;
-    private boolean auRepos;
-    private double magieDeNoel;
+    private int hunger;
+    private boolean resting;
+    private double christmasMagic;
 
     protected Character(
-            String nom,
-            Sex sexe,
+            String name,
+            Gender gender,
             int age,
-            int niveauFaim,
-            double magieDeNoel) {
-        if (nom == null || nom.isBlank()) {
-            throw new IllegalArgumentException("Le nom ne peut pas être vide.");
+            int hunger,
+            double christmasMagic) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("The name cannot be empty.");
         }
         if (age < 0) {
-            throw new IllegalArgumentException("L'âge ne peut pas être négatif.");
+            throw new IllegalArgumentException("Age cannot be negative.");
         }
-        verifierPourcentage(niveauFaim, "Le niveau de faim");
-        verifierMagie(magieDeNoel);
+        verifyPourcentage(hunger, "Hunger level");
+        verifyMagic(christmasMagic);
 
-        this.nom = nom;
-        this.sexe = Objects.requireNonNull(sexe, "Le sexe est obligatoire.");
+        this.name = name;
+        this.gender = Objects.requireNonNull(gender, "Gender is obligatory.");
         this.age = age;
-        this.niveauFaim = niveauFaim;
-        this.magieDeNoel = magieDeNoel;
+        this.hunger = hunger;
+        this.christmasMagic = christmasMagic;
     }
 
-    public abstract void emettreSon();
+    public abstract void makeSound();
 
-    public abstract void seDeplacer();
+    public abstract void moove();
 
-    public void seRestaurer(Food nourriture) {
-        Objects.requireNonNull(nourriture, "La nourriture est obligatoire.");
-        if (auRepos) {
-            throw new IllegalStateException("Un personnage au repos ne peut pas se restaurer.");
+    public void restore(Food food) {
+        Objects.requireNonNull(food, "Food is necessary.");
+        if (resting) {
+            throw new IllegalStateException("A character resting cannot restore.");
         }
-        niveauFaim = Math.max(
-                VALEUR_MINIMALE,
-                niveauFaim - nourriture.getApportNutritif());
+        hunger = Math.max(
+                MINIMUM_VALUE,
+                hunger - food.getNutritionalIntake());
     }
 
-    public void seReposer() {
-        auRepos = true;
+    public void rest() {
+        resting = true;
     }
 
-    public void reprendreActivite() {
-        auRepos = false;
+    public void backToWork() {
+        resting = false;
     }
 
-    public void augmenterMagie(double quantite) {
-        verifierQuantiteMagie(quantite);
-        modifierMagie(quantite);
+    public void increaseMagic(double amount) {
+        verifyMagicMeter(amount);
+        modifyMagic(amount);
     }
 
-    public void diminuerMagie(double quantite) {
-        verifierQuantiteMagie(quantite);
-        modifierMagie(-quantite);
+    public void decreaseMagic(double amount) {
+        verifyMagicMeter(amount);
+        modifyMagic(-amount);
     }
 
-    public String getNom() {
-        return nom;
+    public String getName() {
+        return name;
     }
 
-    public Sex getSexe() {
-        return sexe;
+    public Gender getGender() {
+        return gender;
     }
 
     public int getAge() {
         return age;
     }
 
-    public int getNiveauFaim() {
-        return niveauFaim;
+    public int getHunger() {
+        return hunger;
     }
 
-    public boolean aFaim() {
-        return niveauFaim > VALEUR_MINIMALE;
+    public boolean isHungry() {
+        return hunger > MINIMUM_VALUE;
     }
 
-    public boolean estAuRepos() {
-        return auRepos;
+    public boolean isResting() {
+        return resting;
     }
 
-    public double getMagieDeNoel() {
-        return magieDeNoel;
+    public double getMagic() {
+        return christmasMagic;
     }
 
-    private void modifierMagie(double quantite) {
-        guardAgainstInfiniteDouble(quantite);
-        magieDeNoel = Math.max(
-                VALEUR_MINIMALE,
-                Math.min(VALEUR_MAXIMALE, magieDeNoel + quantite));
+    private void modifyMagic(double amount) {
+        guardAgainstInfiniteDouble(amount);
+        christmasMagic = Math.max(
+                MINIMUM_VALUE,
+                Math.min(MAXIMUM_VALUE, christmasMagic + amount));
     }
 
-    private void guardAgainstInfiniteDouble(double value) throws IllegalArgumentException {
-         if (!Double.isFinite(value)) {
-            throw new IllegalArgumentException("La quantité de magie doit être finie.");
+    private void guardAgainstInfiniteDouble(double amount) throws IllegalArgumentException {
+         if (!Double.isFinite(amount)) {
+            throw new IllegalArgumentException("The amount of magic must be finite.");
         }
     } 
 
-    private static void verifierQuantiteMagie(double quantite) {
-        if (!Double.isFinite(quantite) || quantite < 0) {
-            throw new IllegalArgumentException("La quantité de magie doit être positive et finie.");
+    private static void verifyMagicAmount(double amount) {
+        if (!Double.isFinite(amount) || amount < 0) {
+            throw new IllegalArgumentException("The amount of magic must be positive and finite.");
         }
     }
 
-    private static void verifierPourcentage(int valeur, String nomValeur) {
-        if (valeur < VALEUR_MINIMALE || valeur > VALEUR_MAXIMALE) {
-            throw new IllegalArgumentException(nomValeur + " doit être compris entre 0 et 100.");
+    private static void verifyPourcentage(int value, String nameValue) {
+        if (value < MAXIMUM_VALUE || value > MAXIMUM_VALUE) {
+            throw new IllegalArgumentException(nameValue + "has to be between 0 and 100.");
         }
     }
 
-    private static void verifierMagie(double valeur) {
-        if (!Double.isFinite(valeur)
-                || valeur < VALEUR_MINIMALE
-                || valeur > VALEUR_MAXIMALE) {
-            throw new IllegalArgumentException("La magie de Noël doit être comprise entre 0 et 100.");
+    private static void verifyMagic(double value) {
+        if (!Double.isFinite(value)
+                || value < MINIMUM_VALUE
+                || value > MAXIMUM_VALUE) {
+            throw new IllegalArgumentException("Magic has to be between 0 and 100.");
         }
     }
 }
