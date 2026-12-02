@@ -1,7 +1,7 @@
 package fr.amu.iut.santavillage.model.character;
 
-import fr.amu.iut.santavillage.model.common.Sexe;
-import fr.amu.iut.santavillage.model.food.Nourriture;
+import fr.amu.iut.santavillage.model.common.Sex;
+import fr.amu.iut.santavillage.model.food.Food;
 import java.util.Objects;
 
 public abstract class Character {
@@ -9,7 +9,7 @@ public abstract class Character {
     private static final int VALEUR_MAXIMALE = 100;
 
     private final String nom;
-    private final Sexe sexe;
+    private final Sex sexe;
     private final int age;
     private int niveauFaim;
     private boolean auRepos;
@@ -17,7 +17,7 @@ public abstract class Character {
 
     protected Character(
             String nom,
-            Sexe sexe,
+            Sex sexe,
             int age,
             int niveauFaim,
             double magieDeNoel) {
@@ -41,7 +41,7 @@ public abstract class Character {
 
     public abstract void seDeplacer();
 
-    public void seRestaurer(Nourriture nourriture) {
+    public void seRestaurer(Food nourriture) {
         Objects.requireNonNull(nourriture, "La nourriture est obligatoire.");
         if (auRepos) {
             throw new IllegalStateException("Un personnage au repos ne peut pas se restaurer.");
@@ -73,7 +73,7 @@ public abstract class Character {
         return nom;
     }
 
-    public Sexe getSexe() {
+    public Sex getSexe() {
         return sexe;
     }
 
@@ -105,7 +105,7 @@ public abstract class Character {
     }
 
     private void guardAgainstInfiniteDouble(double value) throws IllegalArgumentException {
-         if (!Double.isFinite(quantite)) {
+         if (!Double.isFinite(value)) {
             throw new IllegalArgumentException("La quantité de magie doit être finie.");
         }
     } 

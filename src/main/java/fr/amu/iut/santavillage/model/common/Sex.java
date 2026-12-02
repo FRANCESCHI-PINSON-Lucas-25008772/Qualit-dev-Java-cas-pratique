@@ -1,5 +1,5 @@
 package fr.amu.iut.santavillage.model.common;
-public enum Sexe {
+public enum Sex {
     FEMININ,
     MASCULIN,
     AUTRE,
