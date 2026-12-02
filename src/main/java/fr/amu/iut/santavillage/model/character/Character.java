@@ -15,7 +15,7 @@ public abstract class Character {
     private boolean auRepos;
     private double magieDeNoel;
 
-    protected Personnage(
+    protected Character(
             String nom,
             Sexe sexe,
             int age,
