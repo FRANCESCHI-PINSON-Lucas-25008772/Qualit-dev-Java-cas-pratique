@@ -48,7 +48,7 @@ public abstract class Building{
                 "\n surface : " + surface +
                 "\n capacity : " + capacity +
                 "\n total characters  inside : " + totalC +
-                "\n which characters are here : " + cHere;
+                "\n which characters are here : " + cHere; // cHere.showCharacters() plutôt mais je dois refaire mon affichage.
 
     }
     //Show the list of characters in the building.
