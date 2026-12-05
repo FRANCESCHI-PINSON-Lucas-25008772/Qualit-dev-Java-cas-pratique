@@ -114,7 +114,7 @@ public abstract class Building{
         }
         StringBuilder sb = new StringBuilder();
         for (Character c : cHere) {
-            sb.append("\n - ").append(c).append("\n");
+            sb.append("\n - ").append(c);
         }
         return sb.toString();
 
