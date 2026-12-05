@@ -11,19 +11,21 @@ public abstract class Building{
     private final Integer surface;
     private final Integer capacity;
     private Clean clean;
-    private Integer totalC; // how many characters presents in the building
     private ArrayList<Character> cHere; // which characters in the building
+    private Integer totalC; // how many characters presents in the building
 
-    public Building(Integer id, String name, Integer surface, Integer capacity, Clean clean, Integer totalC, ArrayList<Character> cHere){
+    public Building(Integer id, String name, Integer surface, Integer capacity, Clean clean, ArrayList<Character> cHere, Integer totalC){
+        if (capacity <0) throw new IllegalArgumentException("Capacity cannot be negative.");
+        if (surface <=0)throw new IllegalArgumentException("Surface must be positive.");
         this.id = id;
         this.name = name;
         this.surface = surface;
         this.capacity = capacity;
-        this.clean = clean;
-        this.totalC = totalC;
-        this.cHere = cHere;
+        this.clean = clean!= null ? clean : Clean.BON;
+        this.cHere = cHere != null ? new ArrayList<Character>(cHere) : new ArrayList<Character>();
+        this.totalC = this.cHere.size();
     }
-    
+
     //getters
     public Integer getId(){return id;}
     public String getName(){return name;}
@@ -38,7 +40,43 @@ public abstract class Building{
     public void setName(String name){this.name = name;}
     public void setClean(Clean clean){this.clean = clean;}
     public void setTotalC(Integer totalC){this.totalC = totalC;}
-    public void setCHere(ArrayList<Character> cHere){this.cHere = cHere;}
+    public void setCHere(ArrayList<Character> cHere){
+        this.cHere = cHere != null ? new ArrayList<Character>(cHere) : new ArrayList<Character>();
+        this.totalC = this.cHere.size();
+    }
+
+    //State of the building
+    //Empty Building
+    public boolean isEmpty() {
+        return cHere.isEmpty();
+    }
+    //Full Building
+    public boolean isFull() {
+        return cHere.size() >= capacity;
+    }
+    //Can a character enter?
+    protected boolean hasBaseAvailability(Character c) {
+        return c != null && capacity > 0 && !isFull() && !cHere.contains(c);
+    }
+    //Use to check if the type of character can enter
+    public abstract boolean canAccept(Character c);
+
+    //Moving in and out of building
+    //A character enter
+    public void addCharacter(Character character) {
+        if (!canAccept(character)) {
+            throw new IllegalStateException("Cannot add character to building " + name + ".");
+        }
+        cHere.add(character);
+        totalC = cHere.size();
+    }
+    //A character leave
+    public void removeCharacter(Character character) {
+        if (character == null || !cHere.remove(character)) {
+            throw new IllegalArgumentException("Character is not in building " + name + ".");
+        }
+        totalC = cHere.size();
+    }
 
     //Show the building's specs.
     public String showBuilding(){
@@ -47,21 +85,27 @@ public abstract class Building{
                 "\n name : " + name +
                 "\n surface : " + surface +
                 "\n capacity : " + capacity +
-                "\n total characters  inside : " + totalC +
-                "\n which characters are here : " + cHere; // cHere.showCharacters() plutôt mais je dois refaire mon affichage.
+                "\n total cs  inside : " + totalC +
+                "\n which cs are here : " + cHere; // cHere.showCharacters() plutôt mais je dois refaire mon affichage.
 
     }
-    //Show the list of characters in the building.
+    //Show the list of cs in the building.
     public String showCharacters(){
         if (cHere == null || cHere.isEmpty()){
             return "Building is empty";
         }
-        return "Bob";
-//        System.out.println("Characters currently in the building " + name + " :");
-//        for (Character character : cHere){
-//            System.out.println(" - " + character);
-//        }
+        StringBuilder sb = new StringBuilder();
+        for (Character c : cHere) {
+            sb.append("\n - ").append(c).append("\n");
+        }
+        return sb.toString();
 
     }
 
+    //
+    public void gettingDirty(){
+        if (clean == null) return;
+        else if(clean == Clean.BON) setClean(Clean.CORRECT);
+        else setClean(Clean.MAUVAIS);
+    }
 }
