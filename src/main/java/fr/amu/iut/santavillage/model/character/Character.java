@@ -5,8 +5,8 @@ import fr.amu.iut.santavillage.model.food.Food;
 import java.util.Objects;
 
 public abstract class Character {
-    private static final int MAXIMUM_VALUE = 0;
-    private static final int MINIMUM_VALUE = 100;
+    private static final int MAXIMUM_VALUE = 100;
+    private static final int MINIMUM_VALUE = 0;
 
     private final String name;
     private final Gender gender;
@@ -60,12 +60,12 @@ public abstract class Character {
     }
 
     public void increaseMagic(double amount) {
-        verifyMagicMeter(amount);
+        verifyMagicAmount(amount);
         modifyMagic(amount);
     }
 
     public void decreaseMagic(double amount) {
-        verifyMagicMeter(amount);
+        verifyMagicAmount(amount);
         modifyMagic(-amount);
     }
 
@@ -110,19 +110,19 @@ public abstract class Character {
         }
     } 
 
-    private static void verifierQuantiteMagie(double amount) {
+    private static void verifyMagicAmount(double amount) {
         if (!Double.isFinite(amount) || amount < 0) {
             throw new IllegalArgumentException("The amount of magic must be positive and finite.");
         }
     }
 
-    private static void verifierPourcentage(int value, String nameValue) {
-        if (value < MAXIMUM_VALUE || value > MAXIMUM_VALUE) {
+    private static void verifyPourcentage(int value, String nameValue) {
+        if (value < MINIMUM_VALUE || value > MAXIMUM_VALUE) {
             throw new IllegalArgumentException(nameValue + "has to be between 0 and 100.");
         }
     }
 
-    private static void verifierMagie(double value) {
+    private static void verifyMagic(double value) {
         if (!Double.isFinite(value)
                 || value < MINIMUM_VALUE
                 || value > MAXIMUM_VALUE) {
