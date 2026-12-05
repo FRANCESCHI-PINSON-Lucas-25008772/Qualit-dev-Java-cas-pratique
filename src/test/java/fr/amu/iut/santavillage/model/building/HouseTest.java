@@ -3,20 +3,11 @@ package fr.amu.iut.santavillage.model.building;
 import fr.amu.iut.santavillage.model.common.Clean;
 import fr.amu.iut.santavillage.model.common.Gender;
 import fr.amu.iut.santavillage.model.character.Character;
+import fr.amu.iut.santavillage.model.character.Elf;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import java.util.ArrayList;
 
 class HouseTest {
-    private static class DummyCharacter extends Character {
-        DummyCharacter(String name) {super(name, Gender.MALE, 25, 0, 50.0);}
-        @Override
-        public void makeSound() {}
-        @Override
-        public void moove() {}
-        @Override
-        public String toString() {return getName();}
-    }
-
     //Testing GET
     //Test getId
     @org.junit.jupiter.api.Test
@@ -58,8 +49,8 @@ class HouseTest {
     // test getCHere
     @org.junit.jupiter.api.Test
     void TestGetCHere(){
-        Character elf = new DummyCharacter("Buddy");
-        Character elf2 = new DummyCharacter("Bob");
+        Character elf = new Elf("Buddy", Gender.MALE, 25);
+        Character elf2 = new Elf("Bob", Gender.MALE, 25);
         ArrayList<Character> characters = new ArrayList<Character>();
         characters.add(elf);
         characters.add(elf2);
@@ -114,19 +105,19 @@ class HouseTest {
     //Test Showbuilding and Showcharacters with characters inside
     @org.junit.jupiter.api.Test
     void testShowBuildingAndCharacter() {
-        Character elf = new DummyCharacter("Buddy");
+        Character elf = new Elf("Buddy", Gender.MALE, 25);
         ArrayList<Character> characters = new ArrayList<Character>();
         characters.add(elf);
 
         House santaClausHouse = new House(1, "Santa Claus House", 1, 0, false, Clean.MAUVAIS, characters, 1);
 
-        assertEquals("\n - Buddy", santaClausHouse.showCharacters());
+        assertEquals("\n - " + elf.describe(), santaClausHouse.showCharacters());
         assertEquals("Building \nid : 1"
                 + "\n name : Santa Claus House"
                 + "\n surface : 1"
                 + "\n capacity : 0"
                 + "\n cleanliness : MAUVAIS"
                 + "\n total characters  inside : 1"
-                + "\n which characters are here : \n - Buddy", santaClausHouse.showBuilding());
+                + "\n which characters are here : \n - " + elf.describe(), santaClausHouse.showBuilding());
     }
 }
