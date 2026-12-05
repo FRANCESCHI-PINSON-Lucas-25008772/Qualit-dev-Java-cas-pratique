@@ -63,8 +63,19 @@ public abstract class Building{
 
     //Moving in and out of building
     //A character enter
-    public void addCharacter(Character c){
-
+    public void addCharacter(Character character) {
+        if (!canAccept(character)) {
+            throw new IllegalStateException("Cannot add character to building " + name + ".");
+        }
+        cHere.add(character);
+        totalC = cHere.size();
+    }
+    //A character leave
+    public void removeCharacter(Character character) {
+        if (character == null || !cHere.remove(character)) {
+            throw new IllegalArgumentException("Character is not in building " + name + ".");
+        }
+        totalC = cHere.size();
     }
 
     //Show the building's specs.
@@ -83,11 +94,11 @@ public abstract class Building{
         if (cHere == null || cHere.isEmpty()){
             return "Building is empty";
         }
-        return "Bob";
-//        System.out.println("Characters currently in the building " + name + " :");
-//        for (Character c : cHere){
-//            System.out.println(" - " + c);
-//        }
+        StringBuilder sb = new StringBuilder();
+        for (Character c : cHere) {
+            sb.append("\n - ").append(c).append("\n");
+        }
+        return sb.toString();
 
     }
 
