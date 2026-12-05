@@ -1,27 +1,20 @@
 package fr.amu.iut.santavillage.model.building;
 
-import fr.amu.iut.santavillage.model.character.Character;
-import fr.amu.iut.santavillage.model.common.Clean;
-import java.util.ArrayList;
+/**
+ * Santa's house: unique in the village and cannot host any character.
+ * <p>
+ * The uniqueness is checked by the village, which refuses a second Santa's house.
+ *
+ * @author Ombeline Chaud, Mathis Lauriol-Torcq
+ * @version 1.0
+ */
+public final class SantaHouse extends NonOccupiableBuilding {
 
-public class SantaHouse extends House {
-    private static final int DEFAULT_SURFACE = 100;
-    private static boolean alreadyCreated = false; // To check if there is only one
+    /** Surface of Santa's house. */
+    public static final int SURFACE = 100;
 
-    public SantaHouse(Integer id, String name, Integer surface,
-                      Integer capacity, boolean outdoor, Clean clean,
-                      ArrayList<Character> cHere, Integer totalC) {
-        super(id, name, surface, capacity, outdoor, clean, cHere, totalC);
-        santaHouseCreated();
-    }
-    public SantaHouse(Integer id, String name, Clean clean) {
-        super(id, name, DEFAULT_SURFACE, 0, false, clean, null, 0);
-        santaHouseCreated();
-    }
-
-    //To pass alreadyCreated from false to true
-    private static synchronized void santaHouseCreated() {
-        if (alreadyCreated) throw new IllegalStateException("Santa doesn't need vacation house, one is enough");
-        alreadyCreated = true;
+    /** Creates Santa's house. */
+    public SantaHouse() {
+        super("Santa's house", SURFACE);
     }
 }
