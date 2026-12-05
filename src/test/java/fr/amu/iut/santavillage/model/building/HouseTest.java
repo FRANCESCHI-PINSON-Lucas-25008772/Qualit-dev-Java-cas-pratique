@@ -85,13 +85,11 @@ class HouseTest {
     }
     //Test setClean
     @org.junit.jupiter.api.Test
-    void TestSetClean(){
+    void TestSetClean() {
         House santaClausHouse = new House(1, "Santa Claus House", 1, 0, false, Clean.MAUVAIS, null, 0);
         santaClausHouse.setClean(Clean.CORRECT);
         assertEquals(Clean.CORRECT, santaClausHouse.getClean());
     }
-    //Test addCharacter
-
 
     //Testing SHOW
     //Test showBuilding
