@@ -1,48 +1,92 @@
 package fr.amu.iut.santavillage.model.building;
 
 import fr.amu.iut.santavillage.model.character.Character;
-import fr.amu.iut.santavillage.model.common.Clean;
-
-import java.time.LocalTime;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
 
-public class ClockTower extends House{
-    private static final int DEFAULT_SURFACE = 20;
-    private static boolean alreadyCreated = false; // To check if there is only one
-    private static final DateTimeFormatter TIME_FORMATTER = DateTimeFormatter.ofPattern("HH:mm");
-    private int christmasMagic;
+/**
+ * Clock tower: unique in the village, cannot host any character, counts the total Christmas magic of
+ * the village and gives the (simulated) time.
+ * <p>
+ * The simulation starts on December 1st at 08:00 and each turn lasts one hour.
+ *
+ * @author Ombeline Chaud, Mathis Lauriol-Torcq
+ * @version 1.0
+ */
+public final class ClockTower extends NonOccupiableBuilding {
 
-    public ClockTower(Integer id, String name, Integer surface,
-                      Integer capacity, boolean outdoor, Clean clean,
-                      ArrayList<Character> cHere, Integer totalC) {
-        super(id, name, surface, capacity, outdoor, clean, cHere, totalC);
-        clockTowerCreated();
-        this.christmasMagic = 0;
-    }
-    public ClockTower(Integer id, String name, Clean clean) {
-        super(id, name, DEFAULT_SURFACE, 0, false, clean, null, 0);
-        clockTowerCreated();
-    }
+    /** Surface of the clock tower. */
+    public static final int SURFACE = 20;
+    /** Date and time when the simulation starts. */
+    public static final LocalDateTime START = LocalDateTime.of(2026, 12, 1, 8, 0);
 
-    //To pass alreadyCreated from false to true
-    private static synchronized void clockTowerCreated() {
-        if (alreadyCreated) throw new IllegalStateException("Not a watch, just lift your head to see the time");
-        alreadyCreated = true;
-    }
+    private static final DateTimeFormatter FORMAT = DateTimeFormatter.ofPattern("EEE d MMM, HH:mm", Locale.ENGLISH);
 
-    //Christmas magic
-    //get
-    public int getChristmasMagic() {return christmasMagic;}
-    //add or remove some Christmas magic
-    public int changeChristmasMagic(int change){
-        this.christmasMagic = this.christmasMagic + change; //should christmasMagic be able to go in negative?
-        return this.christmasMagic;
+    private LocalDateTime time;
+    private int totalMagic;
+
+    /** Creates the clock tower, showing the start time. */
+    public ClockTower() {
+        super("Clock tower", SURFACE);
+        this.time = START;
     }
 
-    //Time
-    //get
-    public LocalTime getTime(){return LocalTime.now();}
-    //in good format
-    public String getTimeInFormat(){return getTime().format(TIME_FORMATTER);}
+    /**
+     * Counts the total Christmas magic of all the characters in the given buildings, and keeps it.
+     * <p>
+     * The magic of each character is its {@link Character#effectiveMagic()}, so a visiting child counts
+     * double. The wildcard {@code ? extends Building} accepts a list of any kind of building.
+     *
+     * @param buildings the buildings of the village
+     * @return the total magic
+     */
+    public int countMagic(List<? extends Building> buildings) {
+        int total = 0;
+        for (Building building : buildings) {
+            for (Character character : building.getCharacters()) {
+                total += character.effectiveMagic();
+            }
+        }
+        totalMagic = total;
+        return total;
+    }
+
+    /** Moves the clock forward by one hour (one turn). */
+    public void advanceOneHour() {
+        time = time.plusHours(1);
+    }
+
+    /**
+     * Gives the last total counted by {@link #countMagic(List)}.
+     *
+     * @return the total magic of the village
+     */
+    public int getTotalMagic() {
+        return totalMagic;
+    }
+
+    /**
+     * Gives the simulated date and time.
+     *
+     * @return the current time
+     */
+    public LocalDateTime getTime() {
+        return time;
+    }
+
+    /**
+     * Gives the simulated time, ready to display.
+     *
+     * @return for example "Tue 1 Dec, 08:00"
+     */
+    public String showTime() {
+        return time.format(FORMAT);
+    }
+
+    @Override
+    public String showBuilding() {
+        return super.showBuilding() + "\n time: " + showTime() + "\n total magic: " + totalMagic;
+    }
 }
