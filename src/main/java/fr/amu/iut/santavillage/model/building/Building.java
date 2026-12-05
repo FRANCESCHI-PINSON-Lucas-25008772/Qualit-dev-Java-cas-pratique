@@ -10,17 +10,19 @@ public abstract class Building{
     private String name;
     private final Integer surface;
     private final Integer capacity;
+    private final boolean outdoor;
     private Clean clean;
     private ArrayList<Character> cHere; // which characters in the building
     private Integer totalC; // how many characters presents in the building
 
-    public Building(Integer id, String name, Integer surface, Integer capacity, Clean clean, ArrayList<Character> cHere, Integer totalC){
+    public Building(Integer id, String name, Integer surface, Integer capacity, boolean outdoor, Clean clean, ArrayList<Character> cHere, Integer totalC){
         if (capacity <0) throw new IllegalArgumentException("Capacity cannot be negative.");
         if (surface <=0)throw new IllegalArgumentException("Surface must be positive.");
         this.id = id;
         this.name = name;
         this.surface = surface;
         this.capacity = capacity;
+        this.outdoor = outdoor;
         this.clean = clean!= null ? clean : Clean.BON;
         this.cHere = cHere != null ? new ArrayList<Character>(cHere) : new ArrayList<Character>();
         this.totalC = this.cHere.size();
@@ -31,6 +33,7 @@ public abstract class Building{
     public String getName(){return name;}
     public Integer getSurface(){return surface;}
     public Integer getCapacity(){return capacity;}
+    public boolean getOutdoor(){return outdoor;}
     public Clean getClean(){return clean;}
     public Integer getTotalC(){return totalC;}
     public ArrayList<Character> getCHere(){return cHere;}
@@ -39,7 +42,6 @@ public abstract class Building{
     public void setId(Integer id){this.id = id;}
     public void setName(String name){this.name = name;}
     public void setClean(Clean clean){this.clean = clean;}
-    public void setTotalC(Integer totalC){this.totalC = totalC;}
     public void setCHere(ArrayList<Character> cHere){
         this.cHere = cHere != null ? new ArrayList<Character>(cHere) : new ArrayList<Character>();
         this.totalC = this.cHere.size();
@@ -55,7 +57,7 @@ public abstract class Building{
         return cHere.size() >= capacity;
     }
     //Can a character enter?
-    protected boolean hasBaseAvailability(Character c) {
+    protected boolean availability(Character c) {
         return c != null && capacity > 0 && !isFull() && !cHere.contains(c);
     }
     //Use to check if the type of character can enter
@@ -65,7 +67,7 @@ public abstract class Building{
     //A character enter
     public void addCharacter(Character character) {
         if (!canAccept(character)) {
-            throw new IllegalStateException("Cannot add character to building " + name + ".");
+            throw new IllegalStateException("Cannot add character to building " + name);
         }
         cHere.add(character);
         totalC = cHere.size();
@@ -73,10 +75,25 @@ public abstract class Building{
     //A character leave
     public void removeCharacter(Character character) {
         if (character == null || !cHere.remove(character)) {
-            throw new IllegalArgumentException("Character is not in building " + name + ".");
+            throw new IllegalArgumentException("Character is not in building " + name);
         }
         totalC = cHere.size();
     }
+
+    //Maintenance
+    public String canBeMaintained(){
+        if (!isEmpty() || clean == Clean.BON) return getName() + " is already clean!";
+        setClean(Clean.BON);
+        return getName() + " is now clean!";
+    }
+
+    //Activities
+    public void doingActivity(){
+        for (Character c : new ArrayList<Character>(cHere)){
+            startActivity(c);
+        }
+    }
+    protected abstract void startActivity(Character c);
 
     //Show the building's specs.
     public String showBuilding(){
@@ -85,8 +102,9 @@ public abstract class Building{
                 "\n name : " + name +
                 "\n surface : " + surface +
                 "\n capacity : " + capacity +
-                "\n total cs  inside : " + totalC +
-                "\n which cs are here : " + cHere; // cHere.showCharacters() plutôt mais je dois refaire mon affichage.
+                "\n cleanliness : " + clean +
+                "\n total characters  inside : " + totalC +
+                "\n which characters are here : " + this.showCharacters();
 
     }
     //Show the list of cs in the building.
