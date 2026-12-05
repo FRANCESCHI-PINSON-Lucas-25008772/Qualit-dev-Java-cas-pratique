@@ -117,7 +117,7 @@ public abstract class Character {
     }
 
     private static void verifyPourcentage(int value, String nameValue) {
-        if (value < MAXIMUM_VALUE || value > MAXIMUM_VALUE) {
+        if (value < MINIMUM_VALUE || value > MAXIMUM_VALUE) {
             throw new IllegalArgumentException(nameValue + "has to be between 0 and 100.");
         }
     }
