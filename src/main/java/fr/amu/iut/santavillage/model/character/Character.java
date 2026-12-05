@@ -5,8 +5,8 @@ import fr.amu.iut.santavillage.model.food.Food;
 import java.util.Objects;
 
 public abstract class Character {
-    private static final int MAXIMUM_VALUE = 0;
-    private static final int MINIMUM_VALUE = 100;
+    private static final int MAXIMUM_VALUE = 100;
+    private static final int MINIMUM_VALUE = 0;
 
     private final String name;
     private final Gender gender;
@@ -60,12 +60,12 @@ public abstract class Character {
     }
 
     public void increaseMagic(double amount) {
-        verifyMagicMeter(amount);
+        verifyMagicAmount(amount);
         modifyMagic(amount);
     }
 
     public void decreaseMagic(double amount) {
-        verifyMagicMeter(amount);
+        verifyMagicAmount(amount);
         modifyMagic(-amount);
     }
 

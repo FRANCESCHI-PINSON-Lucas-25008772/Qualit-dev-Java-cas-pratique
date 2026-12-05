@@ -6,11 +6,4 @@ public enum Clean {
     CORRECT,
     BON;
 
-    public Clean getDirty(){
-        switch (this){
-            case BON : return CORRECT;
-            case CORRECT: return MAUVAIS;
-            default: return MAUVAIS;
-        }
-    }
 }
