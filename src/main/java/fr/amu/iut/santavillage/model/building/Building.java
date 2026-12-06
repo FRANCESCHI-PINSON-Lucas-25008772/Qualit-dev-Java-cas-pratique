@@ -4,8 +4,10 @@ import fr.amu.iut.santavillage.exception.BuildingFullException;
 import fr.amu.iut.santavillage.exception.CharacterNotAllowedException;
 import fr.amu.iut.santavillage.exception.MaintenanceNotAllowedException;
 import fr.amu.iut.santavillage.model.character.Character;
+import fr.amu.iut.santavillage.model.character.Humanoid;
 import fr.amu.iut.santavillage.model.character.LivingSnowman;
 import fr.amu.iut.santavillage.model.character.VisitingChild;
+import fr.amu.iut.santavillage.model.character.Werewolf;
 import fr.amu.iut.santavillage.model.common.Cleanliness;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -160,6 +162,17 @@ public abstract class Building {
     protected static void restHere(Character character) {
         character.rest();
         character.recover(REST_RECOVERY);
+    }
+
+    /**
+     * Tells whether a character may go where humanoids go: a humanoid, or a solitary werewolf in human
+     * form (the "condition" of the subject).
+     *
+     * @param character the character
+     * @return {@code true} if it counts as a humanoid for the admission
+     */
+    protected static boolean isHumanLike(Character character) {
+        return character instanceof Humanoid || character instanceof Werewolf werewolf && werewolf.canPassAsHuman();
     }
 
     /**

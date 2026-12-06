@@ -2,10 +2,9 @@ package fr.amu.iut.santavillage.model.building;
 
 import fr.amu.iut.santavillage.model.behavior.Entertainer;
 import fr.amu.iut.santavillage.model.character.Character;
-import fr.amu.iut.santavillage.model.character.Humanoid;
 
 /**
- * Toy shop: a place to have fun, forbidden to creatures.
+ * Toy shop: a place to have fun, forbidden to creatures (except a solitary werewolf in human form).
  *
  * @author Mathis Lauriol-Torcq
  * @version 1.0
@@ -31,7 +30,7 @@ public final class ToyShop extends Building {
      */
     @Override
     public boolean accepts(Character character) {
-        return character instanceof Humanoid;
+        return isHumanLike(character);
     }
 
     @Override

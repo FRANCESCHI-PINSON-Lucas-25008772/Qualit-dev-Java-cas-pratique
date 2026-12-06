@@ -1,7 +1,6 @@
 package fr.amu.iut.santavillage.model.building;
 
 import fr.amu.iut.santavillage.model.character.Character;
-import fr.amu.iut.santavillage.model.character.Humanoid;
 import fr.amu.iut.santavillage.model.common.Gender;
 import java.util.Objects;
 
@@ -29,14 +28,14 @@ public final class Dormitory extends Building {
     }
 
     /**
-     * Accepts the humanoids of the dormitory's gender.
+     * Accepts the humanoids of the dormitory's gender (and solitary werewolves in human form).
      *
      * @param character the character
      * @return {@code true} for a humanoid of the right gender
      */
     @Override
     public boolean accepts(Character character) {
-        return character instanceof Humanoid && character.getGender() == gender;
+        return isHumanLike(character) && character.getGender() == gender;
     }
 
     @Override
