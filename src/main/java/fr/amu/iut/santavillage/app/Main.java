@@ -4,7 +4,7 @@ package fr.amu.iut.santavillage.app;
  * Console entry point of the Santa Village Simulator.
  * <p>
  * For now it only displays the welcome banner; it will delegate to the console
- * application once the view layer exists (roadmap step 1.9).
+ * application once the view layer exists.
  *
  * @author Mathis Lauriol-Torcq
  * @version 1.0

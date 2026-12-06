@@ -21,7 +21,7 @@
 
         <main.class>fr.amu.iut.santavillage.app.Main</main.class>
 
-        <!-- Versions pinned at step 0.1 (latest stable releases on Maven Central) -->
+        <!-- Pinned plugin and library versions (latest stable releases on Maven Central) -->
         <junit.version>5.14.5</junit.version>
         <compiler.plugin.version>3.16.0</compiler.plugin.version>
         <surefire.plugin.version>3.6.1</surefire.plugin.version>
@@ -153,8 +153,7 @@
                 </executions>
             </plugin>
 
-            <!-- Javadoc: "mvn javadoc:javadoc" -> target/site/apidocs
-                 (failOnWarnings will be enabled at step 3.3) -->
+            <!-- Javadoc: "mvn javadoc:javadoc" -> target/site/apidocs -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
