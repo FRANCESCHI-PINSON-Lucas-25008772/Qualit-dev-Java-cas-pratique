@@ -14,6 +14,7 @@ import fr.amu.iut.santavillage.simulation.event.VillageEvent;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.random.RandomGenerator;
 
 /**
@@ -39,6 +40,7 @@ public class Simulation implements AutoCloseable {
     private final int winThreshold;
     private final int loseThreshold;
     private final ActivityRunner runner = new ActivityRunner();
+    private final List<SimulationListener> listeners = new CopyOnWriteArrayList<>();
     private int turn;
     private GameState state = GameState.RUNNING;
 
@@ -100,7 +102,32 @@ public class Simulation implements AutoCloseable {
         int magic = village.countMagic();
         state = evaluate(magic);
         village.getSanta().beginTurn();
-        return new TurnReport(turn, village.getClockTower().showTime(), magic, happened, state);
+        TurnReport report = new TurnReport(turn, village.getClockTower().showTime(), magic, happened, state);
+        for (SimulationListener listener : listeners) {
+            listener.turnPlayed(report);
+            if (state.isOver()) {
+                listener.gameOver(state);
+            }
+        }
+        return report;
+    }
+
+    /**
+     * Subscribes a listener, told about every turn (Observer design pattern).
+     *
+     * @param listener the listener, not {@code null}
+     */
+    public void addListener(SimulationListener listener) {
+        listeners.add(Objects.requireNonNull(listener, "The listener is mandatory."));
+    }
+
+    /**
+     * Unsubscribes a listener.
+     *
+     * @param listener the listener
+     */
+    public void removeListener(SimulationListener listener) {
+        listeners.remove(listener);
     }
 
     /**
