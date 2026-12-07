@@ -23,11 +23,14 @@ import java.util.random.RandomGenerator;
  * activity of its building, makes the werewolf colony live, advances the clock tower, then checks the
  * total magic: above the winning threshold Santa starts his round, under the losing threshold the game
  * is lost. Finally Santa gets his actions back, and the user can play.
+ * <p>
+ * The activities of the buildings run in parallel on an {@link ActivityRunner}: close the simulation to
+ * stop its threads.
  *
  * @author Mathis Lauriol-Torcq
  * @version 1.0
  */
-public class Simulation {
+public class Simulation implements AutoCloseable {
 
     private final Village village;
     private final Colony colony;
@@ -35,6 +38,7 @@ public class Simulation {
     private final List<VillageEvent> events;
     private final int winThreshold;
     private final int loseThreshold;
+    private final ActivityRunner runner = new ActivityRunner();
     private int turn;
     private GameState state = GameState.RUNNING;
 
@@ -100,17 +104,19 @@ public class Simulation {
     }
 
     /**
-     * Makes every building run its activities for one turn.
+     * Makes every building run its activities for one turn, in parallel.
      *
      * @param buildings the buildings of the village
      * @return what happened
      */
     protected List<String> runActivities(List<Building> buildings) {
-        List<String> happened = new ArrayList<>();
-        for (Building building : buildings) {
-            happened.addAll(building.runActivities());
-        }
-        return happened;
+        return runner.run(buildings);
+    }
+
+    /** Stops the threads used by the simulation. */
+    @Override
+    public void close() {
+        runner.close();
     }
 
     private GameState evaluate(int magic) {
