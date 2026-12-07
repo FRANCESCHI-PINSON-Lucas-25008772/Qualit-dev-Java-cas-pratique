@@ -10,6 +10,7 @@ import fr.amu.iut.santavillage.model.character.Elf;
 import fr.amu.iut.santavillage.model.character.Werewolf;
 import fr.amu.iut.santavillage.model.common.Gender;
 import fr.amu.iut.santavillage.model.village.Village;
+import fr.amu.iut.santavillage.simulation.Difficulty;
 import fr.amu.iut.santavillage.simulation.GameState;
 import fr.amu.iut.santavillage.simulation.Simulation;
 import java.util.HashSet;
@@ -70,5 +71,18 @@ class FactoryTest {
             assertEquals(GameState.RUNNING, simulation.nextTurn().state());
             assertNotEquals(0, simulation.getColony().getPacks().size());
         }
+    }
+
+    @ParameterizedTest
+    @EnumSource(Difficulty.class)
+    @DisplayName("Plus la difficulté est élevée, plus les seuils sont exigeants")
+    void createSimulation_thresholdsFollowDifficulty(Difficulty difficulty) {
+        try (Simulation simulation = new VillageFactory(new Random(1)).createSimulation(difficulty)) {
+            int magic = simulation.getVillage().countMagic();
+            assertEquals(Math.round(magic * difficulty.getWinRatio()), simulation.getWinThreshold());
+            assertEquals(Math.round(magic * difficulty.getLoseRatio()), simulation.getLoseThreshold());
+        }
+        assertTrue(Difficulty.HARD.getWinRatio() > Difficulty.EASY.getWinRatio());
+        assertTrue(Difficulty.HARD.getMagicDecay() >= Difficulty.EASY.getMagicDecay());
     }
 }

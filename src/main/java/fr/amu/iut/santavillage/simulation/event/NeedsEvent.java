@@ -15,7 +15,7 @@ import java.util.random.RandomGenerator;
 public final class NeedsEvent extends RandomEvent {
 
     /** Maximum hunger or fatigue added to one character in one turn. */
-    public static final int MAX_INCREASE = 15;
+    public static final int MAX_INCREASE = 8;
 
     /**
      * Creates the event.

@@ -24,7 +24,7 @@ import java.util.random.RandomGenerator;
 public final class FuneralEncounterEvent extends RandomEvent {
 
     /** Magic lost by every humanoid witnessing a funeral encounter. */
-    public static final int WITNESS_MAGIC_LOSS = 25;
+    public static final int WITNESS_MAGIC_LOSS = 10;
     /** How much more likely a werewolf attacks than another creature. */
     public static final double WEREWOLF_FACTOR = 2.0;
     /** Weight of a resting humanoid when the prey is chosen. */

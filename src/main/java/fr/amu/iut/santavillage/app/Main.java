@@ -1,14 +1,16 @@
 package fr.amu.iut.santavillage.app;
 
 import fr.amu.iut.santavillage.factory.VillageFactory;
+import fr.amu.iut.santavillage.simulation.Difficulty;
 import fr.amu.iut.santavillage.simulation.Simulation;
 import fr.amu.iut.santavillage.view.console.ConsoleApp;
 import fr.amu.iut.santavillage.view.console.ConsoleIO;
+import java.util.List;
 import java.util.Random;
 
 /**
- * Console entry point of the Santa Village Simulator: shows the banner, creates the default village and
- * lets the user drive Santa.
+ * Console entry point of the Santa Village Simulator: shows the banner, asks for the difficulty, creates
+ * the default village and lets the user drive Santa.
  *
  * @author Mathis Lauriol-Torcq
  * @version 1.0
@@ -29,8 +31,11 @@ public final class Main {
      */
     public static void main(String[] args) {
         System.out.println(banner());
-        try (Simulation simulation = new VillageFactory(new Random()).createSimulation()) {
-            new ConsoleApp(simulation, new ConsoleIO(System.in, System.out)).run();
+        ConsoleIO io = new ConsoleIO(System.in, System.out);
+        Difficulty difficulty = io.choose("Choose the difficulty:", List.of(Difficulty.values()), Difficulty::name)
+                .orElse(Difficulty.NORMAL);
+        try (Simulation simulation = new VillageFactory(new Random()).createSimulation(difficulty)) {
+            new ConsoleApp(simulation, io).run();
         }
     }
 

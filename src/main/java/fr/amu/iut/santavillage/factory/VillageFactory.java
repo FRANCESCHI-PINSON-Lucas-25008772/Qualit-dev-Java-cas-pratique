@@ -15,6 +15,7 @@ import fr.amu.iut.santavillage.model.common.Gender;
 import fr.amu.iut.santavillage.model.food.Food;
 import fr.amu.iut.santavillage.model.village.Village;
 import fr.amu.iut.santavillage.model.werewolf.Colony;
+import fr.amu.iut.santavillage.simulation.Difficulty;
 import fr.amu.iut.santavillage.simulation.Simulation;
 import java.util.Objects;
 import java.util.random.RandomGenerator;
@@ -36,11 +37,6 @@ public final class VillageFactory {
     public static final int MAX_CAPACITY = 120;
     /** Quantity of each food in the storehouse at the start. */
     public static final int INITIAL_STOCK = 20;
-    /** The game is won when the total magic reaches this ratio of the initial magic. */
-    public static final double WIN_RATIO = 1.6;
-    /** The game is lost when the total magic falls under this ratio of the initial magic. */
-    public static final double LOSE_RATIO = 0.5;
-
     private final RandomGenerator random;
     private final CharacterFactory characters;
 
@@ -95,16 +91,28 @@ public final class VillageFactory {
     }
 
     /**
-     * Creates a simulation of the default village, with the default events. The thresholds depend on the
-     * initial magic of the village.
+     * Creates a simulation of the default village in normal difficulty.
      *
      * @return a new simulation, to close at the end of the game
      */
     public Simulation createSimulation() {
+        return createSimulation(Difficulty.NORMAL);
+    }
+
+    /**
+     * Creates a simulation of the default village, with the default events of a difficulty. The thresholds
+     * depend on the initial magic of the village and on the difficulty.
+     *
+     * @param difficulty the difficulty, not {@code null}
+     * @return a new simulation, to close at the end of the game
+     */
+    public Simulation createSimulation(Difficulty difficulty) {
+        Objects.requireNonNull(difficulty, "The difficulty is mandatory.");
         Village village = createVillage();
         int initialMagic = village.countMagic();
-        return new Simulation(village, new Colony(), random, Simulation.defaultEvents(),
-                (int) Math.round(initialMagic * WIN_RATIO), (int) Math.round(initialMagic * LOSE_RATIO));
+        return new Simulation(village, new Colony(), random, Simulation.defaultEvents(difficulty),
+                (int) Math.round(initialMagic * difficulty.getWinRatio()),
+                (int) Math.round(initialMagic * difficulty.getLoseRatio()));
     }
 
     /**

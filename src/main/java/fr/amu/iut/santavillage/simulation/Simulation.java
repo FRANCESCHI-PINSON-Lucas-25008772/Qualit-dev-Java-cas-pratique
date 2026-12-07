@@ -6,6 +6,7 @@ import fr.amu.iut.santavillage.model.village.Village;
 import fr.amu.iut.santavillage.model.werewolf.Colony;
 import fr.amu.iut.santavillage.simulation.event.DirtEvent;
 import fr.amu.iut.santavillage.simulation.event.FuneralEncounterEvent;
+import fr.amu.iut.santavillage.simulation.event.MagicDecayEvent;
 import fr.amu.iut.santavillage.simulation.event.NeedsEvent;
 import fr.amu.iut.santavillage.simulation.event.PrankEvent;
 import fr.amu.iut.santavillage.simulation.event.RestockEvent;
@@ -69,13 +70,26 @@ public class Simulation implements AutoCloseable {
     }
 
     /**
-     * Gives the default random events, with balanced probabilities.
+     * Gives the default random events, with the probabilities of the normal difficulty.
      *
      * @return a new list of events
      */
     public static List<VillageEvent> defaultEvents() {
-        return List.of(new NeedsEvent(0.5), new DirtEvent(0.1), new RestockEvent(0.3), new SoundEvent(0.15),
-                new PrankEvent(0.05), new FuneralEncounterEvent(0.03));
+        return defaultEvents(Difficulty.NORMAL);
+    }
+
+    /**
+     * Gives the default random events, balanced for a difficulty.
+     *
+     * @param difficulty the difficulty, not {@code null}
+     * @return a new list of events
+     */
+    public static List<VillageEvent> defaultEvents(Difficulty difficulty) {
+        double factor = difficulty.getEventFactor();
+        return List.of(new NeedsEvent(Math.min(1, 0.3 * factor)), new DirtEvent(Math.min(1, 0.03 * factor)),
+                new RestockEvent(Math.min(1, 0.3 / factor)), new SoundEvent(0.15), new PrankEvent(0.05),
+                new FuneralEncounterEvent(Math.min(1, 0.015 * factor)),
+                new MagicDecayEvent(difficulty.getMagicDecay()));
     }
 
     /**
