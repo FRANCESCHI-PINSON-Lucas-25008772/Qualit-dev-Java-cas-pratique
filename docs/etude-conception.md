@@ -240,7 +240,7 @@ Swing reçoit les notifications par `SwingUtilities.invokeLater`, et son mode au
 
 | Critère | Mise en œuvre |
 |---|---|
-| Héritage | `Character` → `Humanoid` / `Creature` → 8 personnages ; `Building` → 12 bâtiments ; `RandomEvent` → 6 événements |
+| Héritage | `Character` → `Humanoid` / `Creature` → 8 personnages ; `Building` → 11 bâtiments ; `RandomEvent` → 6 événements |
 | Classes abstraites | `Character`, `Humanoid`, `Creature`, `Building`, `NonOccupiableBuilding`, `RandomEvent`, `VillageException` |
 | Interfaces | `Worker`, `Entertainer`, `Fantastic`, `VillageEvent`, `Command`, `SimulationListener` |
 | Généricité | `MergeSorter.sort<T>`, `ConsoleIO.choose<T>`, `LabelRenderer<T>`, `VillageFactory.add<B extends Building>`, jokers `? extends` / `? super` |
