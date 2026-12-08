@@ -25,8 +25,8 @@ habitants au bon endroit au bon moment.
 
 ```bash
 mvn -B package -DskipTests
-java -jar target/santa-village-1.0.0-SNAPSHOT.jar          # console
-java -jar target/santa-village-1.0.0-SNAPSHOT.jar --gui    # interface graphique
+java -jar target/santa-village-1.0.0.jar          # console
+java -jar target/santa-village-1.0.0.jar --gui    # interface graphique
 ```
 
 Sans construire le jar, on peut aussi lancer `mvn -B exec:java` (console) ou
