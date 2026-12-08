@@ -106,11 +106,10 @@
                 <artifactId>jacoco-maven-plugin</artifactId>
                 <version>${jacoco.version}</version>
                 <configuration>
-                    <!-- Excluded from coverage (see 05-quality-tests-ci.md section 3) -->
+                    <!-- Excluded from coverage: the user interfaces and the entry point, checked by smoke tests and by hand -->
                     <excludes>
                         <exclude>fr/amu/iut/santavillage/view/**</exclude>
                         <exclude>fr/amu/iut/santavillage/app/Main.class</exclude>
-                        <exclude>fr/amu/iut/santavillage/app/FxLauncher.class</exclude>
                     </excludes>
                 </configuration>
                 <executions>
@@ -141,7 +140,7 @@
                                         <limit>
                                             <counter>LINE</counter>
                                             <value>COVEREDRATIO</value>
-                                            <minimum>0.60</minimum>
+                                            <minimum>0.80</minimum>
                                         </limit>
                                     </limits>
                                 </rule>
