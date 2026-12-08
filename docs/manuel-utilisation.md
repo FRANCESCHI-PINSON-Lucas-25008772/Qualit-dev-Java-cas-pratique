@@ -105,8 +105,8 @@ aucune action.
 
 1. Gardez tout le monde actif. Faites reposer les épuisés et manger les affamés, entretenez les bâtiments
    très sales, et éloignez les humanoïdes des bâtiments où rôdent des créatures éveillées.
-2. Les créatures gagnent de la magie à l'école de magie et à l'aire de jeux. Dans leur enclos, elles
-   ne font que se reposer.
+2. Les créatures fantastiques (lycanthropes, bonshommes de neige, esprits du Nord) gagnent de la magie
+   à l'école de magie et à l'aire de jeux. Dans leur enclos, elles ne font que se reposer.
 3. Quand la magie atteint le seuil, le jeu affiche :
    ```
    The village is full of Christmas magic: Santa starts his round. You win!
