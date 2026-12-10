@@ -5,7 +5,7 @@ set -u
 
 CSV="target/site/jacoco/jacoco.csv"
 CHECKSTYLE="target/checkstyle-result.xml"
-MINIMUM=60
+MINIMUM=80
 
 echo "## Couverture des lignes (JaCoCo)"
 echo

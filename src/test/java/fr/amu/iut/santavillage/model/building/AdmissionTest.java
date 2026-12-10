@@ -1,6 +1,8 @@
 package fr.amu.iut.santavillage.model.building;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import fr.amu.iut.santavillage.model.character.Character;
 import fr.amu.iut.santavillage.model.character.ChristmasFairy;
@@ -12,9 +14,11 @@ import fr.amu.iut.santavillage.model.character.Reindeer;
 import fr.amu.iut.santavillage.model.character.VisitingChild;
 import fr.amu.iut.santavillage.model.character.Werewolf;
 import fr.amu.iut.santavillage.model.common.Gender;
+import fr.amu.iut.santavillage.model.werewolf.Pack;
 import java.util.List;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -64,5 +68,19 @@ class AdmissionTest {
             actual.append(building.accepts(character) ? 'X' : '-');
         }
         assertEquals(expected, actual.toString());
+    }
+
+    @Test
+    @DisplayName("Un lycanthrope solitaire en forme humaine va où vont les humanoïdes, pas s'il a une meute")
+    void humanFormWerewolf_acceptedWithHumanoidsOnlyIfSolitary() {
+        Werewolf werewolf = new Werewolf("Fenrir", Gender.MALE, 30);
+        ToyShop toyShop = new ToyShop("Toy shop", 40, 10);
+        Dormitory dormitory = new Dormitory("Boys' chalet", 50, 10, Gender.MALE);
+        assertFalse(toyShop.accepts(werewolf));
+        werewolf.transformIntoHuman();
+        assertTrue(toyShop.accepts(werewolf));
+        assertTrue(dormitory.accepts(werewolf));
+        new Pack("Pack", List.of(werewolf, new Werewolf("Luna", Gender.FEMALE, 30)));
+        assertFalse(toyShop.accepts(werewolf));
     }
 }
