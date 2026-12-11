@@ -12,12 +12,22 @@ de la tournée du Père Noël, et perdue si elle tombe trop bas.
 
 ## Équipe
 
-| Membre | Parties principales |
-|---|---|
-| Ombeline Chaud | bâtiments (base, maison du Père Noël, tour de l'horloge), meutes et couple α, rencontres funèbres, commandes, interface Swing |
-| Kalvin Duran | tri fusion, exécution parallèle des activités, observateurs et journal, difficulté et équilibrage |
-| Lucas Franceschi--Pinson | personnages (première version), rangs et catégories d'âge, admission des lycanthropes, événements aléatoires, fabriques |
-| Mathis Lauriol-Torcq | build Maven et CI, hiérarchie scellée des personnages, types de bâtiments, Père Noël et village, colonie, boucle de simulation, console |
+| Membre | Contact | Parties principales |
+|---|---|---|
+| Ombeline Chaud | ombeline.chaud@etu.univ-amu.fr | bâtiments (base, maison du Père Noël, tour de l'horloge), meutes et couple α, rencontres funèbres, commandes, interface Swing |
+| Kalvin Duran | kalvin.duran@etu.univ-amu.fr | tri fusion, exécution parallèle des activités, observateurs et journal, difficulté et équilibrage |
+| Lucas Franceschi--Pinson | lucas.franceschi--pinson@orange.fr | personnages (première version), rangs et catégories d'âge, admission des lycanthropes, événements aléatoires, fabriques |
+| Mathis Lauriol-Torcq | mathis.lauriol-torcq@etu.univ-amu.fr | build Maven et CI, hiérarchie scellée des personnages, types de bâtiments, Père Noël et village, colonie, boucle de simulation, console |
+
+Dépôt Git : https://github.com/FRANCESCHI-PINSON-Lucas-25008772/Qualit-dev-Java-cas-pratique
+
+## Gestion de projet
+
+Les fonctionnalités sont suivies dans les
+[issues GitHub](https://github.com/FRANCESCHI-PINSON-Lucas-25008772/Qualit-dev-Java-cas-pratique/issues?q=is%3Aissue),
+et chaque fonctionnalité est développée sur sa propre branche puis intégrée par une
+[pull request](https://github.com/FRANCESCHI-PINSON-Lucas-25008772/Qualit-dev-Java-cas-pratique/pulls?q=is%3Apr)
+validée par la CI.
 
 ## Prérequis
 
@@ -55,7 +65,7 @@ Après `mvn -B verify` :
 - [Étude de conception](docs/etude-conception.md) : architecture, diagrammes, modèles de conception
 - [Clôture du projet](docs/cloture.md) : synthèse, bilan technique, problèmes rencontrés, écarts, améliorations
 - [Sources](docs/sources.md) : références utilisées et utilisation d'outils d'IA
-- Javadoc : publiée sur GitHub Pages à chaque fusion sur `main`
+- Javadoc : dossier `javadoc/` de l'archive de rendu (ouvrir `javadoc/index.html`), ou `mvn -B javadoc:javadoc`
 
 ## Organisation du code
 
